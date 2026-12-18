@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs | Sprint Pulse for Jira</title>
+<meta name="description" content="How to install Sprint Pulse for Jira, find the Sprint Pulse tab, read each card, and edit non-working days.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">Sprint Pulse for Jira</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="security.html">Security</a>
+      <a href="support.html">Support</a>
+      <!-- MARKETPLACE_URL: replace with the listing URL once it exists -->
+      <a class="btn btn-blue" href="https://marketplace.atlassian.com/search?query=Sprint%20Pulse%20for%20Jira">Get it on the Marketplace</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head"><div class="wrap"><h1>Docs</h1><p>Everything you need to see where your sprint stands, from installing the app to reading the forecast.</p></div></div>
+  <div class="prose"><div class="wrap"><article>
+<ul class="toc" aria-label="On this page">
+  <li><a href="#install">Install and find Sprint Pulse</a></li>
+  <li><a href="#read">Read the tab</a></li>
+  <li><a href="#days">Edit non-working days</a></li>
+  <li><a href="#compare">Choose sprints to compare</a></li>
+  <li><a href="#good-to-know">Good to know</a></li>
+  <li><a href="#partial">Partial-history notes</a></li>
+  <li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+
+<p>Sprint Pulse for Jira adds a <strong>Sprint Pulse</strong> tab to Jira Software projects. It opens on the project’s open sprint, or on all open sprints when there are several, with a picker to focus on one. It needs no setup.</p>
+
+<h2 id="install">Install and find Sprint Pulse</h2>
+<p>A Jira site admin installs Sprint Pulse for Jira from the Atlassian Marketplace. The app works with Jira Cloud only. It is free for up to 10 users and paid above that, billed by Atlassian through the Marketplace.</p>
+<p>Open a Jira Software project. The <strong>Sprint Pulse</strong> tab is in the project navigation, next to Backlog and Board. The project needs a Scrum board. The app only reads Jira data, with the viewer’s permissions, and never changes anything.</p>
+
+<h2 id="read">Read the tab</h2>
+<ul>
+  <li><strong>Gauges.</strong> Velocity (or throughput when the board doesn’t use story points), with this sprint’s commitment marked. Predictability: completed divided by committed, with an 80 to 100 percent target band. Cycle time over the last 30 days, with the 85th percentile. Velocity and predictability average the last 5 closed sprints.</li>
+  <li><strong>Sprint scope changes.</strong> Issues and points added or removed after the sprint started, with the net change. <strong>View details</strong> lists each change with its type, estimate and date.</li>
+  <li><strong>Burn-up with forecast.</strong> Completed work against scope by working day, and a forecast finish date based on average velocity. Non-working days are shaded.</li>
+  <li><strong>Predictability by sprint.</strong> Committed against completed for the sprints you choose.</li>
+  <li><strong>Cumulative flow.</strong> Issues in each board column at the end of each working day.</li>
+  <li><strong>Type mix.</strong> Bugs against everything else, and a card for each issue type.</li>
+</ul>
+<p>Each card says what it measures and over which period. The tab follows your Jira theme, including dark mode.</p>
+
+<h2 id="days">Edit non-working days</h2>
+<p>Weekends are off by default. To add holidays or offsites, open the non-working days dialog from the burn-up card, add the dates and give each a short reason. The reason is free text and is stored, so please don’t put personal information in it. The calendar is shared by everyone on the board and is kept until the app is uninstalled.</p>
+
+<h2 id="compare">Choose sprints to compare</h2>
+<p>On <strong>Predictability by sprint</strong>, choose the last 3, 5 or 10 closed sprints, or pick your own. The choice is saved for the board.</p>
+
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+  <li><strong>Fresh data:</strong> open sprints are read from Jira each time you load the tab. Numbers for closed sprints are kept for up to 7 days so the tab opens quickly. The tab shows when it was last updated. Click <strong>Refresh</strong> to skip the stored copy and read everything from Jira again.</li>
+  <li><strong>Permissions:</strong> everyone sees the numbers for the issues they can see, so people who can’t see some issues get different totals.</li>
+  <li><strong>Several open sprints on one board:</strong> their commitments add up against one board average, so read the gauges with care.</li>
+</ul>
+
+<h2 id="partial">Partial-history notes</h2>
+<p>Sprint Pulse never hides that it is working with limited data. You may see:</p>
+<ul>
+  <li><strong>Fewer than five closed sprints.</strong> The gauges average what exists and say so. A new board has little history.</li>
+  <li><strong>“Removed issues may be undercounted because the Jira search hit its limit.”</strong> To find issues that were taken out of a sprint, the app runs a Jira search that returns at most 500 candidates. In a very busy project the search can reach that limit, so some removed issues may be missing from commitment, scope changes or the burn-up.</li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+  <thead><tr><th scope="col">You see</th><th scope="col">What to do</th></tr></thead>
+  <tbody>
+    <tr><td>“No open sprint”</td><td>Start a sprint from the backlog, then click <strong>Refresh</strong> or reload the tab.</td></tr>
+    <tr><td>“No Scrum board for this project”</td><td>Sprint Pulse needs a Scrum board. Projects without one show no sprint data.</td></tr>
+    <tr><td>A message about a license</td><td>A Jira admin can subscribe or renew in <strong>Manage apps</strong>. Sites with up to 10 users don’t need a paid license.</td></tr>
+    <tr><td>A timeout or error message</td><td>Very large sprints can take longer than Jira allows. Click <strong>Refresh</strong> to try again, and write to us if it keeps happening.</td></tr>
+  </tbody>
+</table>
+<p>Still stuck? Write to <a href="mailto:support@catoira.app">support@catoira.app</a>. See <a href="support.html">Support</a>.</p>
+  </article></div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Catoira Consulting Inc.</p>
+      <p>Jira and Atlassian are trademarks of Atlassian Pty Ltd. Sprint Pulse for Jira is not made or endorsed by Atlassian.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="support.html">Support</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

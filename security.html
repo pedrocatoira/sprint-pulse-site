@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and data handling | Sprint Pulse for Jira</title>
+<meta name="description" content="What Sprint Pulse for Jira reads and stores, where it lives, who can see it, and how to report a security issue.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">Sprint Pulse for Jira</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="docs.html">Docs</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="support.html">Support</a>
+      <!-- MARKETPLACE_URL: replace with the listing URL once it exists -->
+      <a class="btn btn-blue" href="https://marketplace.atlassian.com/search?query=Sprint%20Pulse%20for%20Jira">Get it on the Marketplace</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="page-head"><div class="wrap"><h1>Security and data handling</h1><p>What the app reads and stores, where it lives, who can see it, and how long it is kept. Draft, December 2026.</p></div></div>
+  <div class="prose"><div class="wrap"><article>
+<h2 id="architecture">How the app runs</h2>
+<p>Sprint Pulse for Jira is built on <strong>Atlassian Forge</strong>. Its code and data are hosted by Atlassian, inside Atlassian’s cloud. Catoira Consulting Inc runs no servers for the app, and the app makes no calls to anything outside Atlassian: no external services, analytics or trackers. It is a Forge-only app, with no Connect modules, no remotes and no web triggers. It is built to meet the conditions for Atlassian’s Runs on Atlassian program.</p>
+
+<h2 id="reads">What the app reads</h2>
+<p>To show a sprint, the app reads from your Jira site, as the person viewing the tab:</p>
+<ul>
+  <li>the current project, its Scrum boards and each board’s configuration;</li>
+  <li>open and closed sprints of those boards (name, state, dates, goal);</li>
+  <li>issues in the sprints you view and recently finished issues: key, summary, type, status, created and resolution dates and the board’s estimate, plus the change history for sprint, status, resolution, type and estimate only;</li>
+  <li>statuses, fields and the viewer’s own permissions on the project.</li>
+</ul>
+<p>It does not read user profiles, Confluence, Bitbucket or any other product.</p>
+
+<h2 id="stored">What the app stores</h2>
+<p>The app keeps the following in Atlassian’s Forge hosted storage for your site:</p>
+<table>
+  <thead><tr><th scope="col">Data</th><th scope="col">What it contains</th><th scope="col">Kept</th></tr></thead>
+  <tbody>
+    <tr><td>Board calendar</td><td>Key <code>nonWorkingDays:{boardId}</code>. Whether weekends are off, and dates marked non-working, each with a free-text reason typed by a user</td><td>Until the app is uninstalled</td></tr>
+    <tr><td>Saved comparison</td><td>Key <code>prefs:{boardId}</code>. Which closed sprints to compare</td><td>Until the app is uninstalled</td></tr>
+    <tr><td>Closed-sprint summaries</td><td>Key <code>sprintSummary:v1:…</code>. Per closed sprint: commitment and completed totals, start and end times, a truncation flag, a timestamp. The key includes a digest of the issue keys the viewer can see</td><td>7 days</td></tr>
+  </tbody>
+</table>
+<p>The app <strong>does not store</strong> account ids, names, email addresses, avatars, issue keys, issue summaries, descriptions, comments, attachments, JQL or Jira responses. The only free text it keeps is the reason people type for a non-working day. See the <a href="privacy.html#cache-risk">privacy policy</a> for the one limit of the summary cache.</p>
+
+<h2 id="access">Who can see what</h2>
+<ul>
+  <li>The app only <strong>reads</strong> Jira data. It never creates, changes or deletes anything in Jira. It writes only to its own storage.</li>
+  <li>Jira data is read <strong>as the signed-in person</strong>, so Jira’s own permissions, including issue security levels, decide what each person sees. The app makes no calls as the app itself.</li>
+  <li>The project comes from Forge’s own context, not from the browser. Board and sprint ids sent by the browser are checked to belong to the current project.</li>
+  <li>Saving the board calendar or the saved comparison needs the Browse Projects permission, checked with Jira on every save.</li>
+  <li>Catoira Consulting Inc has no access to your Jira site or to the app’s stored data.</li>
+</ul>
+
+<h2 id="permissions">Permissions the app requests</h2>
+<table>
+  <thead><tr><th scope="col">Permission</th><th scope="col">Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>read:jira-work</code></td><td>Search issues, read change history, statuses, fields and the viewer’s permissions</td></tr>
+    <tr><td><code>read:project:jira</code></td><td>Find the project’s boards</td></tr>
+    <tr><td><code>read:board-scope:jira-software</code>, <code>read:board-scope.admin:jira-software</code></td><td>List boards and read each board’s configuration (columns and estimation field)</td></tr>
+    <tr><td><code>read:sprint:jira-software</code></td><td>Read sprints</td></tr>
+    <tr><td><code>read:issue:jira-software</code></td><td>Jira Software issue access. Our own review found no call that uses it, and we plan to check whether it can be removed</td></tr>
+    <tr><td><code>storage:app</code></td><td>Keep the board calendar, saved comparisons and the closed-sprint summaries in Forge hosted storage</td></tr>
+  </tbody>
+</table>
+<p>There are no write scopes for Jira data.</p>
+
+<h2 id="residency">Data residency</h2>
+<p>The app’s data is kept in Atlassian’s Forge hosted storage, which supports <a href="https://developer.atlassian.com/platform/forge/data-residency/">Atlassian data residency</a>. It stays in the same location as your Jira site.</p>
+
+<h2 id="logs">Logs</h2>
+<p>Atlassian keeps operational logs for Forge apps, which we can read. The app’s production logs contain only ids, counts, durations and error codes. Issue keys in request paths are masked, and the logs never contain issue content, storage values or account ids.</p>
+
+<h2 id="retention">Retention and deletion</h2>
+<ul>
+  <li>Board calendars and saved comparisons are kept until someone changes them or the app is uninstalled. Closed-sprint summaries are deleted after 7 days, or replaced when someone clicks Refresh.</li>
+  <li>If a subscription or trial ends, nothing is deleted.</li>
+  <li><strong>Uninstalling:</strong> Atlassian soft-deletes the app’s stored data and keeps it for a limited period under its data retention policy, then deletes it. A reinstall is treated as a new installation, but if it is requested within 21 days of uninstalling, the new installation can be relinked to the previous data (see Atlassian’s <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">hosted storage data lifecycle</a>).</li>
+</ul>
+
+<h2 id="practices">Our practices</h2>
+<ul>
+  <li>Jira searches are built on the server from validated numeric ids and checked project keys. Text typed in the app never reaches a search.</li>
+  <li>Dependencies are pinned and installed from a lockfile. Linting, type checks, tests and a build run on every pull request.</li>
+  <li>The app follows the principle of least privilege: it requests only the permissions listed above.</li>
+  <li>We do not claim any security certification for the app. Atlassian’s own Forge compliance covers the platform only.</li>
+</ul>
+
+<h2 id="report">Report a security issue</h2>
+<p>Email <a href="mailto:support@catoira.app?subject=Security%20report">support@catoira.app</a> with “Security report” in the subject. Include the steps to reproduce, the impact you see, and how to reach you. We acknowledge reports within three business days and keep you updated until the issue is fixed. Please give us a reasonable time to fix an issue before disclosing it publicly, and don’t access or change data that isn’t yours while testing.</p>
+  </article></div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p>© 2026 Catoira Consulting Inc.</p>
+      <p>Jira and Atlassian are trademarks of Atlassian Pty Ltd. Sprint Pulse for Jira is not made or endorsed by Atlassian.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="docs.html">Docs</a>
+      <a href="support.html">Support</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+title: Privacy policy
+description: How Catoira Consulting Inc handles personal information for Sprint Pulse for Jira and this website.
+lede: What Sprint Pulse for Jira reads, stores and shares when it is installed on a Jira Cloud site. Draft, December 2026.
+
+<div class="callout"><p><strong>In short:</strong> the app runs entirely on Atlassian’s Forge platform. It has no servers of its own and sends no data outside Atlassian. It only reads Jira data, as the person viewing the tab, and never changes it. It stores no account ids, no issue content and no issue keys. No third parties, no analytics, no tracking, no advertising.</p></div>
+
+<h2 id="who">Who we are</h2>
+<p>Sprint Pulse for Jira (“the app”) and this website are provided by <strong>Catoira Consulting Inc</strong> (“we”, “us”). Questions about this policy: <a href="mailto:support@catoira.app">support@catoira.app</a>.</p>
+
+<h2 id="reads">What the app reads</h2>
+<p>To show a sprint, the app reads from your Jira site, as the person viewing the tab (through Forge’s <code>asUser</code> calls), so Jira permissions, including issue security levels, apply to every read:</p>
+<ul>
+  <li>the current project, its Scrum boards and each board’s configuration (columns and estimation field);</li>
+  <li>open and closed sprints of those boards: name, state, dates and goal;</li>
+  <li>issues in the sprints you view, and issues that recently reached Done (for cycle time): key, summary, issue type, status, created and resolution dates, and the board’s estimate, plus each issue’s change history, keeping only sprint, status, resolution, issue type and estimate changes;</li>
+  <li>site settings needed to draw the tab: statuses, fields, and the viewer’s own permissions on the project.</li>
+</ul>
+<p>The app does not read user profiles. It requests only these permissions (scopes): <code>read:jira-work</code>, <code>read:project:jira</code>, <code>read:board-scope:jira-software</code>, <code>read:board-scope.admin:jira-software</code>, <code>read:sprint:jira-software</code> and <code>read:issue:jira-software</code> for Jira data, all read-only, and <code>storage:app</code> for the storage described next.</p>
+
+<h2 id="stores">What the app stores, and for how long</h2>
+<p>Everything below is kept in Forge storage, which Atlassian hosts for the app on its own infrastructure.</p>
+<table>
+  <thead><tr><th scope="col">Data</th><th scope="col">Purpose</th><th scope="col">Kept</th></tr></thead>
+  <tbody>
+    <tr><td>Board calendar (<code>nonWorkingDays:{boardId}</code>): whether weekends are off, and the dates you mark as non-working, each with a free-text reason that people type</td><td>Shade non-working days and forecast the finish date</td><td>Until the app is uninstalled</td></tr>
+    <tr><td>Saved comparison (<code>prefs:{boardId}</code>): which closed sprints to compare (the last 3, 5 or 10, or a list of sprint ids)</td><td>Show the same comparison to the next person who opens the board</td><td>Until the app is uninstalled</td></tr>
+    <tr><td>Closed-sprint summary (<code>sprintSummary:v1:…</code>): per closed sprint, two aggregate numbers (commitment and completed), the sprint’s start and end times, a flag that says a search hit its limit, and a timestamp. The storage key holds the sprint id, the estimation mode and field, and a digest of the issue keys the viewer can see</td><td>Open the tab quickly without recomputing closed sprints</td><td>7 days, then deleted (or sooner when someone clicks Refresh)</td></tr>
+  </tbody>
+</table>
+<p>The app stores <strong>no account ids, names, email addresses or avatars, no issue summaries, descriptions or comments, and no issue keys</strong>. The cache key holds only a one-way digest of issue keys, not the keys themselves.</p>
+<p><strong>Free text:</strong> the reasons for non-working days are typed by people. Please keep them short and don’t put personal information in them (for example, use “Team offsite”, not a person’s name). The app limits their length and removes control characters, but it can’t know what they mean. Calendar and comparison settings are shared by everyone on the board, and the app keeps no record of who changed them.</p>
+<p>When the app is uninstalled, Atlassian soft-deletes its Forge storage, keeps it for a limited period under Atlassian’s data retention policy, and then deletes it. See <a href="security.html#retention">retention and deletion</a>.</p>
+
+<h2 id="cache-risk">A limit of the closed-sprint cache, in plain words</h2>
+<p>Closed-sprint summaries are shared between people who can see exactly the same issues in that sprint. The digest in the storage key is built from the issues the viewer can see, so people with different visibility do not share an entry.</p>
+<p>One narrow case remains. It involves an issue in the board’s project that you cannot browse (for example, because of an issue security level), that someone who can browse it removed from the sprint during the sprint or after it closed. That issue is no longer a member of the sprint, so it is not part of the digest, yet its estimate can still be counted in the committed total of an entry that person computed, and in the completed total if it was done in the sprint. You could then see a total that includes hidden work. You would learn only that hidden issues of that combined size existed. You would never see their keys, titles, how many there were, or anything else about them. Entries never cross Jira sites, and accidental digest collisions are negligible. Clicking <strong>Refresh</strong> recomputes the numbers as you and replaces the stored entry.</p>
+
+<h2 id="logs">Logs</h2>
+<p>Atlassian keeps operational logs for Forge apps that we can read. The app’s production logs contain only ids, counts, durations and error codes (for example an HTTP status). Issue keys in request paths are masked and query strings are dropped. Logs never contain issue content, request or response bodies, stored values or account ids.</p>
+
+<h2 id="support">Support emails</h2>
+<p>If you write to <a href="mailto:support@catoira.app">support@catoira.app</a>, we use your email address and what you tell us only to answer you.</p>
+
+<h2 id="website">This website</h2>
+<p>This website is a static site hosted on GitHub Pages. It sets no cookies and uses no analytics or advertising, and its font is served from the site itself. GitHub, as host, may log visits under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.</p>
+
+<h2 id="sharing">Sharing</h2>
+<p>We do not sell, rent or share data with anyone. The app makes no calls outside Atlassian and uses no third-party services, analytics, tracking, advertising or cookies of its own. Data is only processed by Atlassian, as the platform the app runs on, under <a href="https://www.atlassian.com/legal/privacy-policy">Atlassian’s privacy policy</a>.</p>
+
+<h2 id="choices">Your choices</h2>
+<ul>
+  <li>Anyone who can browse the project can edit the board calendar and the saved comparison in the app.</li>
+  <li>Uninstalling the app stops all processing and leads to deletion of its storage after Atlassian’s retention period, as described above.</li>
+  <li>For questions or requests about data, contact <a href="mailto:support@catoira.app">support@catoira.app</a>.</li>
+</ul>
+
+<h2 id="changes">Changes</h2>
+<p>We will post changes to this policy on this page and update the date. See also our <a href="security.html">security and data handling</a> page and our <a href="terms.html">end user agreement</a>.</p>
